@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Team Management Module</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Collaborative Platform</p>
+        <h1>Team Management</h1>
+      </div>
+      <button class="refresh-button" id="refreshTeamsButton" type="button">Refresh</button>
+    </header>
+
+    <main class="app-shell">
+      <section class="panel create-panel" aria-labelledby="createTeamTitle">
+        <div class="section-heading">
+          <p class="eyebrow">New Team</p>
+          <h2 id="createTeamTitle">Create Team</h2>
+        </div>
+
+        <form id="createTeamForm" class="stacked-form">
+          <label>
+            <span>Team Name</span>
+            <input id="teamName" name="teamName" type="text" placeholder="Byte Builders" required />
+          </label>
+
+          <label>
+            <span>Event Name or ID</span>
+            <input id="event" name="event" type="text" placeholder="HackFest 2026" required />
+          </label>
+
+          <label>
+            <span>Description</span>
+            <textarea
+              id="description"
+              name="description"
+              rows="4"
+              placeholder="What this team is building or competing in"
+              required
+            ></textarea>
+          </label>
+
+          <label>
+            <span>Maximum Members</span>
+            <input id="maxMembers" name="maxMembers" type="number" min="1" value="4" required />
+          </label>
+
+          <button type="submit">Create Team</button>
+        </form>
+      </section>
+
+      <section class="panel list-panel" aria-labelledby="teamsTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Directory</p>
+          <h2 id="teamsTitle">Teams</h2>
+        </div>
+        <div id="teamsList" class="teams-list" aria-live="polite"></div>
+      </section>
+
+      <section class="panel detail-panel" aria-labelledby="teamDetailsTitle">
+        <div id="emptyState" class="empty-state">
+          <p class="eyebrow">Dashboard</p>
+          <h2>Select a team</h2>
+          <p>Choose a team from the directory to view invite settings and manage members.</p>
+        </div>
+
+        <div id="teamDashboard" class="team-dashboard hidden">
+          <div class="dashboard-topline">
+            <div>
+              <p class="eyebrow">Dashboard</p>
+              <h2 id="teamDetailsTitle"></h2>
+            </div>
+            <div class="invite-pill" id="inviteCodeDisplay"></div>
+          </div>
+
+          <dl class="team-meta">
+            <div>
+              <dt>Event</dt>
+              <dd id="teamEvent"></dd>
+            </div>
+            <div>
+              <dt>Members</dt>
+              <dd id="teamCapacity"></dd>
+            </div>
+          </dl>
+
+          <p id="teamDescription" class="team-description"></p>
+
+          <div class="management-grid">
+            <form id="joinTeamForm" class="stacked-form compact-form">
+              <h3>Join With Invite Code</h3>
+              <label>
+                <span>Name</span>
+                <input id="memberName" name="memberName" type="text" required />
+              </label>
+              <label>
+                <span>Email</span>
+                <input id="memberEmail" name="memberEmail" type="email" required />
+              </label>
+              <label>
+                <span>Invite Code</span>
+                <input id="inviteCode" name="inviteCode" type="text" required />
+              </label>
+              <button type="submit">Join Team</button>
+            </form>
+
+            <section class="members-section" aria-labelledby="membersTitle">
+              <h3 id="membersTitle">Members</h3>
+              <div id="membersList" class="members-list"></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
